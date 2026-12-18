@@ -1,0 +1,13 @@
+/* Merida piece set, loaded on demand by the piece-set picker. */
+.piece-set-merida .cg-wrap piece.pawn.white { background-image: url('merida/wP.svg'); }
+.piece-set-merida .cg-wrap piece.pawn.black { background-image: url('merida/bP.svg'); }
+.piece-set-merida .cg-wrap piece.knight.white { background-image: url('merida/wN.svg'); }
+.piece-set-merida .cg-wrap piece.knight.black { background-image: url('merida/bN.svg'); }
+.piece-set-merida .cg-wrap piece.bishop.white { background-image: url('merida/wB.svg'); }
+.piece-set-merida .cg-wrap piece.bishop.black { background-image: url('merida/bB.svg'); }
+.piece-set-merida .cg-wrap piece.rook.white { background-image: url('merida/wR.svg'); }
+.piece-set-merida .cg-wrap piece.rook.black { background-image: url('merida/bR.svg'); }
+.piece-set-merida .cg-wrap piece.queen.white { background-image: url('merida/wQ.svg'); }
+.piece-set-merida .cg-wrap piece.queen.black { background-image: url('merida/bQ.svg'); }
+.piece-set-merida .cg-wrap piece.king.white { background-image: url('merida/wK.svg'); }
+.piece-set-merida .cg-wrap piece.king.black { background-image: url('merida/bK.svg'); }

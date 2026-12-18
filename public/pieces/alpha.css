@@ -1,0 +1,13 @@
+/* Alpha piece set, loaded on demand by the piece-set picker. */
+.piece-set-alpha .cg-wrap piece.pawn.white { background-image: url('alpha/wP.svg'); }
+.piece-set-alpha .cg-wrap piece.pawn.black { background-image: url('alpha/bP.svg'); }
+.piece-set-alpha .cg-wrap piece.knight.white { background-image: url('alpha/wN.svg'); }
+.piece-set-alpha .cg-wrap piece.knight.black { background-image: url('alpha/bN.svg'); }
+.piece-set-alpha .cg-wrap piece.bishop.white { background-image: url('alpha/wB.svg'); }
+.piece-set-alpha .cg-wrap piece.bishop.black { background-image: url('alpha/bB.svg'); }
+.piece-set-alpha .cg-wrap piece.rook.white { background-image: url('alpha/wR.svg'); }
+.piece-set-alpha .cg-wrap piece.rook.black { background-image: url('alpha/bR.svg'); }
+.piece-set-alpha .cg-wrap piece.queen.white { background-image: url('alpha/wQ.svg'); }
+.piece-set-alpha .cg-wrap piece.queen.black { background-image: url('alpha/bQ.svg'); }
+.piece-set-alpha .cg-wrap piece.king.white { background-image: url('alpha/wK.svg'); }
+.piece-set-alpha .cg-wrap piece.king.black { background-image: url('alpha/bK.svg'); }

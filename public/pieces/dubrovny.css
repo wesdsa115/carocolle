@@ -1,0 +1,13 @@
+/* Dubrovny piece set, loaded on demand by the piece-set picker. */
+.piece-set-dubrovny .cg-wrap piece.pawn.white { background-image: url('dubrovny/wP.svg'); }
+.piece-set-dubrovny .cg-wrap piece.pawn.black { background-image: url('dubrovny/bP.svg'); }
+.piece-set-dubrovny .cg-wrap piece.knight.white { background-image: url('dubrovny/wN.svg'); }
+.piece-set-dubrovny .cg-wrap piece.knight.black { background-image: url('dubrovny/bN.svg'); }
+.piece-set-dubrovny .cg-wrap piece.bishop.white { background-image: url('dubrovny/wB.svg'); }
+.piece-set-dubrovny .cg-wrap piece.bishop.black { background-image: url('dubrovny/bB.svg'); }
+.piece-set-dubrovny .cg-wrap piece.rook.white { background-image: url('dubrovny/wR.svg'); }
+.piece-set-dubrovny .cg-wrap piece.rook.black { background-image: url('dubrovny/bR.svg'); }
+.piece-set-dubrovny .cg-wrap piece.queen.white { background-image: url('dubrovny/wQ.svg'); }
+.piece-set-dubrovny .cg-wrap piece.queen.black { background-image: url('dubrovny/bQ.svg'); }
+.piece-set-dubrovny .cg-wrap piece.king.white { background-image: url('dubrovny/wK.svg'); }
+.piece-set-dubrovny .cg-wrap piece.king.black { background-image: url('dubrovny/bK.svg'); }

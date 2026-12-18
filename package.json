@@ -1,0 +1,33 @@
+{
+  "name": "carocolle",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A focused Lichess puzzle trainer for the Caro-Kann Defense and Colle System.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty false",
+    "fetch:puzzles": "tsx scripts/fetch-puzzles.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "chess.js": "^1.4.0",
+    "chessground": "^9.2.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@duckdb/node-api": "1.4.5-r.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
+  }
+}

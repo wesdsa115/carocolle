@@ -233,16 +233,47 @@ export interface QueueOptions {
   opening: OpeningFilter;
   difficulty: Difficulty;
   seed: number;
+  /** Puzzles already opened; excluded so training never repeats one. */
+  excludeIds?: ReadonlySet<string>;
 }
 
+export interface QueueResult {
+  queue: Puzzle[];
+  /** Pool puzzle IDs whose seen history this builder reset (pool exhausted). */
+  resetPoolIds: string[];
+}
+
+/**
+ * Shuffled queue for the current filter. Seen puzzles are excluded — when
+ * the filtered pool is fully exhausted, its seen history is reported via
+ * `resetPoolIds` so the caller can clear it, and the full pool is reshuffled.
+ */
 export function buildQueue(
   puzzles: Puzzle[],
-  { opening, difficulty, seed }: QueueOptions,
-): Puzzle[] {
-  const filtered = puzzles.filter((puzzle) => {
+  { opening, difficulty, seed, excludeIds }: QueueOptions,
+): QueueResult {
+  const matches = puzzles.filter((puzzle) => {
     if (opening !== "all" && puzzle.opening !== opening) return false;
     if (difficulty === "all") return true;
     return difficultyOf(puzzle.rating) === difficulty;
   });
-  return seededShuffle(filtered, seed);
+
+  if (matches.length === 0 || !excludeIds || excludeIds.size === 0) {
+    return { queue: seededShuffle(matches, seed), resetPoolIds: [] };
+  }
+
+  const seenInPool = matches.filter((puzzle) => excludeIds.has(puzzle.id));
+  if (seenInPool.length === 0) {
+    return { queue: seededShuffle(matches, seed), resetPoolIds: [] };
+  }
+
+  const fresh = matches.filter((puzzle) => !excludeIds.has(puzzle.id));
+  if (fresh.length === 0) {
+    return {
+      queue: seededShuffle(matches, seed),
+      resetPoolIds: seenInPool.map((puzzle) => puzzle.id),
+    };
+  }
+
+  return { queue: seededShuffle(fresh, seed), resetPoolIds: [] };
 }

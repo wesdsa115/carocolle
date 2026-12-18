@@ -1,9 +1,9 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BarChart3, Flame, LibraryBig, Loader2, Swords } from "lucide-react";
 import { buildQueue, loadPuzzleDataset } from "./data/puzzles";
 import type { PuzzleDataset } from "./data/puzzles";
 import { useProgress } from "./lib/progress";
-import type { Difficulty, OpeningFilter, View } from "./types";
+import type { Difficulty, OpeningFilter, Puzzle, View } from "./types";
 import { Trainer } from "./components/Trainer";
 
 // Library and Progress are split into their own chunks so first paint only
@@ -25,18 +25,23 @@ const NAV_ITEMS: ReadonlyArray<{
   { id: "progress", label: "Progress", icon: BarChart3 },
 ];
 
-const INITIAL_SEED = 1;
-
 export default function App() {
   const [view, setView] = useState<View>("train");
   const [openingFilter, setOpeningFilter] = useState<OpeningFilter>("all");
   const [difficulty, setDifficulty] = useState<Difficulty>("all");
-  const [shuffleSeed, setShuffleSeed] = useState(INITIAL_SEED);
+  // Random per page load so every visit starts on a different puzzle.
+  const [shuffleSeed, setShuffleSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
   const [selectedId, setSelectedId] = useState<string>("");
   const [dataset, setDataset] = useState<PuzzleDataset | null>(null);
   const [datasetError, setDatasetError] = useState<string | null>(null);
   const [datasetRetry, setDatasetRetry] = useState(0);
-  const { progress, recordOutcome, resetProgress } = useProgress();
+  const { progress, recordOutcome, markSeen, resetSeen, resetProgress } = useProgress();
+  const seenSet = useMemo(() => new Set(progress.seenPuzzleIds), [progress.seenPuzzleIds]);
+  // Latest seen set for queue building. The queue memo intentionally does NOT
+  // depend on seen changes (that would reshuffle every time a puzzle is
+  // marked seen, changing the current puzzle under the user).
+  const seenSetRef = useRef(seenSet);
+  seenSetRef.current = seenSet;
 
   useEffect(() => {
     let cancelled = false;
@@ -57,17 +62,24 @@ export default function App() {
     };
   }, [datasetRetry]);
 
-  const queue = useMemo(
+  const { queue, resetPoolIds } = useMemo(
     () =>
       dataset
         ? buildQueue(dataset.puzzles, {
             opening: openingFilter,
             difficulty,
             seed: shuffleSeed,
+            excludeIds: seenSetRef.current,
           })
-        : [],
+        : { queue: [] as Puzzle[], resetPoolIds: [] as string[] },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [dataset, openingFilter, difficulty, shuffleSeed],
   );
+
+  // Pool exhausted: forget those puzzles so they can be served again.
+  useEffect(() => {
+    if (resetPoolIds.length > 0) resetSeen(resetPoolIds);
+  }, [resetPoolIds, resetSeen]);
 
   // Keep a valid selection whenever the queue changes shape (new filter, shuffle, etc.).
   useEffect(() => {
@@ -76,6 +88,11 @@ export default function App() {
       setSelectedId(queue[0].id);
     }
   }, [queue, selectedId]);
+
+  // A puzzle counts as seen once it has been shown in training.
+  useEffect(() => {
+    if (selectedId) markSeen(selectedId);
+  }, [selectedId, markSeen]);
 
   const currentIndex = queue.findIndex((puzzle) => puzzle.id === selectedId);
   const currentPuzzle = currentIndex >= 0 ? queue[currentIndex] : (queue[0] ?? null);
@@ -98,7 +115,7 @@ export default function App() {
   };
 
   const handleReshuffle = () => {
-    setShuffleSeed((value) => value + 1);
+    setShuffleSeed((value) => value + 1 + Math.floor(Math.random() * 1000));
   };
 
   const handlePrev = () => {
@@ -133,7 +150,8 @@ export default function App() {
         opening,
         difficulty: "all",
         seed: shuffleSeed,
-      });
+        excludeIds: seenSet,
+      }).queue;
       setOpeningFilter(opening);
       setDifficulty("all");
       setSelectedId(nextQueue[0]?.id ?? "");

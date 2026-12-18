@@ -7,6 +7,7 @@ export const EMPTY_PROGRESS: ProgressState = {
   attempts: {},
   streak: 0,
   bestStreak: 0,
+  seenPuzzleIds: [],
 };
 
 export interface SolveMeta {
@@ -39,10 +40,15 @@ function loadProgress(): ProgressState {
       }
     }
 
+    const seenPuzzleIds = Array.isArray(parsed.seenPuzzleIds)
+      ? [...new Set(parsed.seenPuzzleIds.filter((id): id is string => typeof id === "string"))]
+      : [];
+
     return {
       attempts,
       streak: Math.max(0, Number(parsed.streak) || 0),
       bestStreak: Math.max(0, Number(parsed.bestStreak) || 0),
+      seenPuzzleIds,
     };
   } catch {
     return EMPTY_PROGRESS;
@@ -105,6 +111,7 @@ function applyOutcome(
   }
 
   return {
+    ...previous,
     attempts: {
       ...previous.attempts,
       [puzzleId]: {
@@ -139,6 +146,25 @@ export function useProgress() {
     [],
   );
 
+  const markSeen = useCallback((puzzleId: string) => {
+    setProgress((previous) => {
+      if (previous.seenPuzzleIds.includes(puzzleId)) return previous;
+      return { ...previous, seenPuzzleIds: [...previous.seenPuzzleIds, puzzleId] };
+    });
+  }, []);
+
+  /** Forget the no-repeat history for specific puzzles (streak/attempts untouched). */
+  const resetSeen = useCallback((puzzleIds: string[]) => {
+    if (puzzleIds.length === 0) return;
+    const clearing = new Set(puzzleIds);
+    setProgress((previous) => {
+      const next = previous.seenPuzzleIds.filter((id) => !clearing.has(id));
+      return next.length === previous.seenPuzzleIds.length
+        ? previous
+        : { ...previous, seenPuzzleIds: next };
+    });
+  }, []);
+
   const resetProgress = useCallback(() => {
     setProgress(EMPTY_PROGRESS);
     try {
@@ -148,5 +174,5 @@ export function useProgress() {
     }
   }, []);
 
-  return { progress, recordOutcome, resetProgress };
+  return { progress, recordOutcome, markSeen, resetSeen, resetProgress };
 }

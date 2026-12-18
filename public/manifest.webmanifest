@@ -1,0 +1,26 @@
+{
+  "name": "CaroColle — Caro-Kann & Colle Puzzle Lab",
+  "short_name": "CaroColle",
+  "description": "A focused chess puzzle trainer for the Caro-Kann Defense and the Colle System, powered by real Lichess puzzles.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3eee3",
+  "theme_color": "#f3eee3",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

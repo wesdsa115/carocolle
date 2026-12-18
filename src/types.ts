@@ -92,6 +92,8 @@ export interface ProgressState {
   attempts: Record<string, AttemptRecord>;
   streak: number;
   bestStreak: number;
+  /** Puzzle IDs already opened in training (persisted; drives no-repeat queues). */
+  seenPuzzleIds: string[];
 }
 
 export interface OpeningMeta {
